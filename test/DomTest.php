@@ -41,7 +41,7 @@ class DomTest extends TestCase
 		Dom::load( " \n" );
 	}
 
-	public function testLoadInvalidXmlThrowsExceptionWithAllErrors(): void
+	public function testLoadInvalidXmlThrowsExceptionWithErrorDetails(): void
 	{
 		try{
 			Dom::load( '<a><b></a>' );
@@ -49,7 +49,7 @@ class DomTest extends TestCase
 		}
 		catch( ParseException $e ){
 			self::assertStringStartsWith( 'Invalid XML: ', $e->getMessage() );
-			self::assertStringContainsString( '; ', $e->getMessage() );
+			self::assertStringContainsString( 'Opening and ending tag mismatch', $e->getMessage() );
 			self::assertStringNotContainsString( PHP_EOL, $e->getMessage() );
 		}
 	}

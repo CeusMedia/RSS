@@ -21,7 +21,7 @@ return RectorConfig::configure()
 		__DIR__.'/../test',
 		__DIR__.'/../demo',
 	] )
-	->withPhpSets( php83: TRUE )
+	->withPhpSets( php85: TRUE )
 	->withSkip( [
 		//  keep long array syntax where it is still used
 		LongArrayToShortArrayRector::class,

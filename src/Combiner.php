@@ -251,10 +251,7 @@ class Combiner
 	 */
 	protected function accepts( Item $item, Channel $channel ): bool
 	{
-		foreach( $this->filters as $filter )
-			if( !$filter( $item, $channel ) )
-				return FALSE;
-		return TRUE;
+		return array_all( $this->filters, fn( $filter ) => $filter( $item, $channel ) );
 	}
 
 	/**

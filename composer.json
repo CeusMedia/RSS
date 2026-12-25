@@ -24,15 +24,15 @@
     "jabber": "cwuerker@ceusmedia.de"
   },
   "require": {
-    "php": "^8.3",
-    "ceus-media/common": "^1.1 | 1.1.x-dev",
+    "php": "^8.5",
+    "ceus-media/common": "^1.2 | 1.2.x-dev",
     "ext-dom": "*",
     "ext-libxml": "*",
     "ext-mbstring": "*"
   },
   "require-dev": {
     "phpunit/phpunit": "^10",
-    "ceus-media/doc-creator": "^1.1 | 1.1.x-dev",
+    "ceus-media/doc-creator": "^1.2 | 1.2.x-dev",
     "phpstan/phpstan": "^2",
     "phpstan/phpstan-strict-rules": "^2",
     "php-parallel-lint/php-parallel-lint": "^1.4",

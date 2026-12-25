@@ -54,11 +54,8 @@ class Filter
 	public static function category( string ...$names ): Closure
 	{
 		$names	= array_map( static fn( string $name ): string => mb_strtolower( trim( $name ) ), $names );
-		return static function( Item $item ) use ( $names ): bool {
-			foreach( $item->getCategories() as $category )
-				if( in_array( mb_strtolower( $category->name ), $names, TRUE ) )
-					return TRUE;
-			return FALSE;
+		return static function ( Item $item ) use ( $names ): bool {
+			return array_any( $item->getCategories(), fn( $category ) => in_array( mb_strtolower( $category->name ), $names, TRUE ) );
 		};
 	}
 
